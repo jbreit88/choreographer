@@ -22,10 +22,7 @@ cd /path/to/choreographer
 docker compose up -d --build
 ```
 
-The app is published on port `8081`:
-
-- `http://localhost:8081` on the MacServer
-- `http://SERVER-IP:8081` from another device on the network
+Docker publishes the app only on the MacServer loopback interface at `http://127.0.0.1:8081`.
 
 Useful commands:
 
@@ -41,3 +38,19 @@ docker compose up -d --build
 # Stop the app
 docker compose down
 ```
+
+## Public domain through Caddy
+
+Caddy should proxy `choreographer.cc` to the local container port:
+
+```caddy
+choreographer.cc {
+    reverse_proxy 127.0.0.1:8081
+}
+
+www.choreographer.cc {
+    redir https://choreographer.cc{uri} permanent
+}
+```
+
+The repository includes this configuration in `Caddyfile`.
