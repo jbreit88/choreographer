@@ -1,0 +1,10 @@
+services:
+  choreographer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: choreographer:latest
+    container_name: choreographer
+    restart: unless-stopped
+    ports:
+      - "8081:80"
